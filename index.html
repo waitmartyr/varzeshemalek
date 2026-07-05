@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <title>توانبخشی سیاتیک</title>
+    <style>
+        /* === تمام استایل‌های قبلی (از نسخه جامع) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazir', 'Tahoma', 'IranSans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f7fa;
+            color: #1e293b;
+            padding: 0 0 80px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 16px 16px 0;
+            flex: 1;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0 16px;
+            border-bottom: 1px solid #e9edf2;
+            margin-bottom: 16px;
+        }
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .header-actions button {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 12px;
+            transition: background 0.2s;
+            color: #475569;
+            font-weight: 500;
+        }
+        .header-actions button:hover {
+            background: #e9edf2;
+        }
+        .header-actions button.active {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .main-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            background: #f1f4f9;
+            border-radius: 16px;
+            padding: 4px;
+        }
+        .main-tabs button {
+            flex: 1;
+            padding: 10px 0;
+            border: none;
+            border-radius: 12px;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .main-tabs button.active {
+            background: white;
+            color: #1e293b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .phase-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: #f1f4f9;
+            border-radius: 14px;
+            padding: 3px;
+        }
+        .phase-tabs button {
+            flex: 1;
+            padding: 8px 0;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .phase-tabs button.active {
+            background: white;
+            color: #1e293b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .phase-tabs button .badge-phase {
+            font-size: 10px;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 1px 8px;
+            border-radius: 30px;
+            margin-right: 4px;
+        }
+        .group-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+            background: #f1f4f9;
+            border-radius: 14px;
+            padding: 3px;
+        }
+        .group-tabs button {
+            flex: 1;
+            padding: 8px 0;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .group-tabs button.active {
+            background: white;
+            color: #1e293b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        .date-selector {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .date-selector label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .date-selector input[type="date"] {
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #f9fafb;
+            color: #1e293b;
+            outline: none;
+            transition: 0.2s;
+        }
+        .date-selector input[type="date"]:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+        .date-selector select {
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #f9fafb;
+            color: #1e293b;
+            outline: none;
+            transition: 0.2s;
+        }
+        .date-selector select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+        .date-selector .date-display {
+            font-size: 13px;
+            color: #64748b;
+            margin-right: auto;
+        }
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 18px 0 10px;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title .badge {
+            background: #dbeafe;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .exercise-item {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            border: 1px solid transparent;
+        }
+        .exercise-item:active {
+            transform: scale(0.98);
+            background: #f8fafc;
+        }
+        .exercise-item .checkbox {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            margin-top: 2px;
+        }
+        .exercise-item .checkbox.checked {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+        .exercise-item .checkbox.checked::after {
+            content: "✓";
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .exercise-item .info {
+            flex: 1;
+            min-width: 0;
+        }
+        .exercise-item .info .name {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .exercise-item .info .meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 2px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .exercise-item .info .meta span {
+            background: #f1f4f9;
+            padding: 1px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        .exercise-item .info .description {
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.7;
+            margin-top: 6px;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border-right: 3px solid #e2e8f0;
+        }
+        .exercise-item .info .precaution {
+            font-size: 12px;
+            color: #b91c1c;
+            background: #fef2f2;
+            padding: 4px 12px;
+            border-radius: 8px;
+            margin-top: 4px;
+            display: inline-block;
+            font-weight: 500;
+        }
+        .exercise-item .group-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #2563eb;
+            background: #dbeafe;
+            padding: 2px 10px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+        .exercise-item .target-muscle {
+            font-size: 12px;
+            color: #7c3aed;
+            background: #ede9fe;
+            padding: 1px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+        .save-btn {
+            width: 100%;
+            padding: 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+            margin: 8px 0 20px;
+        }
+        .save-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(37,99,235,0.2);
+        }
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 12px 0 20px;
+        }
+        .history-card {
+            background: white;
+            border-radius: 16px;
+            padding: 14px 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e9edf2;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .history-card:active {
+            transform: scale(0.96);
+        }
+        .history-card .date {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .history-card .day-phase {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .history-card .progress-ring {
+            width: 56px;
+            height: 56px;
+            margin: 6px 0;
+            position: relative;
+        }
+        .history-card .progress-ring svg {
+            transform: rotate(-90deg);
+        }
+        .history-card .progress-ring .bg {
+            fill: none;
+            stroke: #e9edf2;
+            stroke-width: 5;
+        }
+        .history-card .progress-ring .fg {
+            fill: none;
+            stroke: #2563eb;
+            stroke-width: 5;
+            stroke-linecap: round;
+            transition: stroke-dasharray 0.3s;
+        }
+        .history-card .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .history-card .sub {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+        .history-card .delete-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 4px;
+            padding: 2px 10px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .history-card .delete-btn:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .info-section {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .info-section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-section .info-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f4f9;
+        }
+        .info-section .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-section .info-item .title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+        }
+        .info-section .info-item .desc {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.7;
+            margin-top: 4px;
+        }
+        .info-section .info-item .desc strong {
+            color: #1e293b;
+        }
+        .glossary-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f4f9;
+        }
+        .glossary-item:last-child {
+            border-bottom: none;
+        }
+        .glossary-item .term {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+        }
+        .glossary-item .persian {
+            font-weight: 500;
+            font-size: 13px;
+            color: #2563eb;
+            margin-right: 8px;
+        }
+        .glossary-item .desc {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.6;
+            margin-top: 4px;
+        }
+        .glossary-item .muscle {
+            font-size: 12px;
+            color: #7c3aed;
+            background: #ede9fe;
+            padding: 1px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #f9fafb;
+            color: #1e293b;
+            outline: none;
+            transition: 0.2s;
+            margin-bottom: 12px;
+        }
+        .search-box:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .detail-header .back-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #475569;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+        .detail-header .back-btn:hover {
+            background: #e9edf2;
+        }
+        .detail-header .date-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        .empty-state p {
+            font-size: 15px;
+        }
+        .install-banner {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 10px 16px;
+            border-radius: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .install-banner button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .hidden {
+            display: none !important;
+        }
+        @media (max-width: 400px) {
+            .history-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .date-selector {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .date-selector label {
+                justify-content: space-between;
+            }
+            .exercise-item .info .description {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app" id="app">
+    <!-- Install banner -->
+    <div id="installBanner" class="install-banner hidden">
+        <span>📲 نصب اپلیکیشن روی صفحه اصلی</span>
+        <button id="installBtn">نصب</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🧠 توانبخشی سیاتیک</h1>
+        <div class="header-actions">
+            <button id="todayBtn" class="active">📅 ثبت</button>
+            <button id="historyBtn">📋 سوابق</button>
+            <button id="infoBtn">📖 اطلاعات</button>
+        </div>
+    </header>
+
+    <!-- Log View -->
+    <div id="logView">
+        <div class="phase-tabs" id="phaseTabs">
+            <button class="active" data-phase="1">فاز ۱ <span class="badge-phase">پایه</span></button>
+            <button data-phase="2">فاز ۲ <span class="badge-phase">تقویت</span></button>
+            <button data-phase="3">فاز ۳ <span class="badge-phase">استقامت</span></button>
+        </div>
+        <div class="group-tabs" id="groupTabs">
+            <button class="active" data-group="all">همه</button>
+            <button data-group="A">الف</button>
+            <button data-group="B">ب</button>
+            <button data-group="C">ج</button>
+        </div>
+        <div class="date-selector">
+            <label>
+                📆 تاریخ
+                <input type="date" id="workoutDate" />
+            </label>
+            <label>
+                📅 روز هفته
+                <select id="workoutDay">
+                    <option value="0">شنبه</option>
+                    <option value="1">یک‌شنبه</option>
+                    <option value="2">دوشنبه</option>
+                    <option value="3">سه‌شنبه</option>
+                    <option value="4">چهارشنبه</option>
+                    <option value="5">پنج‌شنبه</option>
+                    <option value="6">جمعه</option>
+                </select>
+            </label>
+            <span class="date-display" id="dateDisplay"></span>
+        </div>
+        <div id="exerciseContainer"></div>
+        <button class="save-btn" id="saveBtn">💾 ذخیره این جلسه</button>
+    </div>
+
+    <!-- History View -->
+    <div id="historyView" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:17px; font-weight:600;">سوابق تمرین</h2>
+            <button id="clearHistoryBtn" style="background:none; border:none; color:#94a3b8; font-size:13px; cursor:pointer;">🗑️ حذف همه</button>
+        </div>
+        <div id="historyContainer"></div>
+    </div>
+
+    <!-- Info View -->
+    <div id="infoView" class="hidden">
+        <div style="margin-bottom:16px;">
+            <div class="main-tabs" id="infoTabs" style="margin-bottom:12px;">
+                <button class="active" data-info="safety">اصول ایمنی</button>
+                <button data-info="goals">اهداف</button>
+                <button data-info="glossary">واژه‌نامه</button>
+                <button data-info="nutrition">تغذیه</button>
+                <button data-info="extra">تکمیلی</button>
+            </div>
+            <div id="infoContent"></div>
+        </div>
+    </div>
+
+    <!-- Detail View -->
+    <div id="detailView" class="hidden">
+        <div class="detail-header">
+            <button class="back-btn" id="detailBackBtn">←</button>
+            <span class="date-title" id="detailDateTitle"></span>
+            <span style="flex:1;"></span>
+            <button id="detailDeleteBtn" style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;">🗑️</button>
+        </div>
+        <div id="detailExerciseContainer"></div>
+        <button class="save-btn" id="detailSaveBtn">💾 ذخیره تغییرات</button>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // DATA: EXERCISES by phase & group (همان داده‌های قبلی)
+    // ============================================================
+    const EXERCISES_DATA = {
+        1: {
+            A: [
+                { id: 'p1_A_seated_leg_ext', name: 'کشش زانو نشسته', sets: '۳×۱۵', target: 'کوادریسپس راست', description: 'روی صندلی بنشینید. ساق پا را از ۹۰ درجه به حالت کاملاً صاف بالا ببرید. ۵ ثانیه نگه دارید. آهسته پایین بیاورید. پا را زمین نگذارید.', precaution: 'اگر درد در زانو داشتید متوقف شوید' },
+                { id: 'p1_A_hip_flexion', name: 'خم کردن هیپ نشسته', sets: '۳×۱۵', target: 'ایلیوپسواس راست', description: 'نشسته، زانوی راست را با قدرت به سمت سینه بکشید. در بالاترین نقطه ۲ ثانیه نگه دارید. آهسته پایین بیاورید. عضله ران بالا منقبض می‌شود.', precaution: 'کمر صاف بماند' },
+                { id: 'p1_A_hip_abduction', name: 'باز کردن ران نشسته', sets: '۳×۱۵', target: 'گلوتئوس مدیوس راست', description: 'نشسته، دست‌ها روی زانوها برای مقاومت. ران راست را به سمت بیرون هل دهید. ۳ ثانیه نگه دارید. آهسته برگردید. یا از کش مقاومتی دور ران استفاده کنید.', precaution: '' },
+                { id: 'p1_A_full_leg_left', name: 'تمرین کامل پای چپ نشسته', sets: '۳×۱۵ (هر)', target: 'کل پای چپ', description: 'سه حرکت فوق را برای پای چپ نیز انجام دهید: کشش زانو + خم هیپ + باز کردن ران. پای چپ بار حرکتی اصلی را به عهده می‌گیرد.', precaution: '' },
+                { id: 'p1_A_seated_marching', name: 'مارش نشسته', sets: '۳×۲۰', target: 'گردش خون + گرم کردن', description: 'نشسته، پاها را به تناوب مثل راه رفتن بالا و پایین ببرید. سرعت ملایم. اگر پای راست نمی‌تواند حرکت کند، فقط پای چپ را مارش کنید.', precaution: '' },
+                { id: 'p1_A_core_draw_in', name: 'کشش عمقی شکم', sets: '۳×۱۰', target: 'ترانسورس ابدومینیس', description: 'نشسته، ناف را به سمت داخل و به سمت ستون فقرات بکشید. ۱۰ ثانیه نگه دارید. تنفس ادامه داشته باشد. سپس رها کنید.', precaution: 'نفس را قطع نکنید' },
+                { id: 'p1_A_passive_ankle', name: 'تحرک‌سازی غیرفعال مچ', sets: '۲×(۱۵+۱۵)', target: 'حفظ ROM مچ', description: 'با دست، زیر مچ راست را بگیرید. مچ را به آرامی به سمت بالا (۱۵ تکرار)، پایین (۱۵ تکرار)، چرخش به داخل (۱۰ تکرار) و خارج (۱۰ تکرار) ببرید.', precaution: 'هیچ فشاری از خود مچ نباشد' }
+            ],
+            B: [
+                { id: 'p1_B_straight_leg_raise', name: 'بالا بردن پای صاف', sets: '۳×۱۵', target: 'کوادریسپس + ایلیوپسواس راست', description: 'دراز بکشید. زانوی راست صاف. پا را از روی زمین تا ۴۵ درجه بالا ببرید. ۳ ثانیه نگه دارید. آهسته پایین بیاورید. زانوی چپ می‌تواند خم باشد.', precaution: 'زانو صاف بماند' },
+                { id: 'p1_B_hip_abduction_side', name: 'باز کردن ران خوابیده (به پهلو)', sets: '۳×۱۵', target: 'گلوتئوس مدیوس راست', description: 'به پهلوی چپ دراز بکشید. پای راست را از ران (نه کمر) تا ۳۰ درجه بالا ببرید. ۲ ثانیه نگه دارید. آهسته پایین بیاورید.', precaution: 'لگن نچرخد' },
+                { id: 'p1_B_single_leg_glute_bridge', name: 'پل باسن تک‌پا', sets: '۳×۱۵', target: 'گلوتئوس ماکزیموس + همسترینگ (چپ)', description: 'دراز بکشید. فقط پای چپ را روی زمین بگذارید. پای راست صاف و آزاد. با پای چپ، باسن را از زمین بلند کنید. ۳ ثانیه نگه دارید. آهسته پایین بیاورید.', precaution: 'پای راست هیچ فشاری به زمین وارد نکند' },
+                { id: 'p1_B_dead_bug', name: 'سوسک مرده', sets: '۳×۸ (هر طرف)', target: 'Core عمقی', description: 'دراز بکشید. بازوها رو به بالا. پاها در هوا، زانوها ۹۰ درجه. همزمان: بازوی راست + پای چپ را پایین ببرید. برگردید. طرف مقابل را انجام دهید. کمر به زمین چسبیده باشد.', precaution: 'کمر قوس نگیرد' },
+                { id: 'p1_B_abdominal_crunch', name: 'کرانچ شکمی کنترل‌شده', sets: '۳×۱۵', target: 'راست شکمی (Rectus Abdominis)', description: 'دراز بکشید. زانوها خم. فقط شانه‌ها را از زمین بلند کنید. به نقطه‌ای روبرو نگاه کنید. پشت کمر روی زمین بماند. آهسته پایین بیاورید.', precaution: 'گردن را با دست نکشید' }
+            ],
+            C: [
+                { id: 'p1_C_resistance_row', name: 'کشش پشتی با کش', sets: '۳×۱۵', target: 'پشت + جلو بازو', description: 'کش را به پایه ثابت وصل کنید. نشسته، دو سر کش را بگیرید. آرنج‌ها را به سمت عقب بکشید تا تیغه‌های کتف به هم نزدیک شوند. آهسته برگردید.', precaution: '' },
+                { id: 'p1_C_overhead_press', name: 'پرس بالای سر با کش', sets: '۳×۱۵', target: 'سرشانه + پشت بازو', description: 'نشسته، کش را در ارتفاع شانه نگه دارید. دست‌ها را مستقیم به بالا فشار دهید. آهسته پایین بیاورید.', precaution: 'کمر صاف بماند' },
+                { id: 'p1_C_bicep_curl', name: 'جلو بازو با کش', sets: '۳×۱۵', target: 'جلو بازو (Biceps)', description: 'نشسته، انتهای کش زیر صندلی. دست را از حالت صاف به سمت شانه خم کنید. آرنج به بدن بچسبد.', precaution: '' }
+            ]
+        },
+        2: {
+            A: [
+                { id: 'p2_A_cardio_shadow_boxing', name: 'بوکس سایه نشسته', sets: '۳ × ۳ دقیقه', target: 'کل اندام فوقانی + Core', description: 'نشسته، ضربه‌های متوالی بزنید: جب (مستقیم با دست جلو)، کراس (مستقیم با دست عقب)، هوک (قوسی از کنار)، آپرکات (رو به بالا). شانه‌ها و تنه می‌چرخند. با دستبند وزنه ۰.۵ کیلو.', precaution: 'نفس را نگه ندارید' },
+                { id: 'p2_A_upper_circuit', name: 'مدار اندام فوقانی بدون استراحت', sets: '۳ دور × ۴ حرکت', target: 'کل اندام فوقانی', description: 'بدون توقف: ۱۰ حرکت Row + ۱۰ Overhead Press + ۱۰ Bicep Curl + ۱۰ Lateral Raise. این یک ست است. استراحت فقط بین ست‌ها.', precaution: 'سرعت کنترل‌شده' },
+                { id: 'p2_A_leg_extension_weight', name: 'کشش زانو با مقاومت', sets: '۴×۲۰', target: 'کوادریسپس راست', description: 'همان Leg Extension فاز اول، اما با وزنه مچ ۰.۵ کیلو. تعداد و ست را افزایش دهید.', precaution: 'درد زانو → وزنه را بردارید' },
+                { id: 'p2_A_slr_weight', name: 'بالا بردن پای صاف با مقاومت', sets: '۴×۱۵', target: 'کوادریسپس + هیپ فلکسور راست', description: 'همان SLR فاز اول با وزنه مچ ۰.۵ کیلو. آهسته‌تر انجام دهید.', precaution: '' },
+                { id: 'p2_A_hip_extension_prone', name: 'باز کردن ران به عقب دمر', sets: '۳×۱۵', target: 'گلوتئوس ماکزیموس راست', description: 'دمر دراز بکشید. پای راست را از ناحیه هیپ (نه کمر!) به سمت بالا ببرید. باسن را در بالا سفت کنید. ۲ ثانیه. آهسته پایین بیاورید.', precaution: 'کمر قوس نگیرد' }
+            ],
+            B: [
+                { id: 'p2_B_clamshell', name: 'صدف', sets: '۳×۲۰', target: 'گلوتئوس مدیوس راست', description: 'به پهلوی چپ دراز بکشید. زانوها ۹۰ درجه. زانوی راست بالایی را مثل دهان صدف باز کنید. لگن ثابت بماند. ۲ ثانیه. برگردید.', precaution: 'لگن نچرخد' },
+                { id: 'p2_B_wall_squat_single', name: 'اسکوات دیواری تک‌پا', sets: '۳ × ۳۰ ثانیه', target: 'کوادریسپس + گلوتئوس چپ', description: 'پشت به دیوار. پای راست در هوا آزاد (بدون اتکا). فقط با پای چپ به حالت نیم‌نشسته بروید. ۴۵-۶۰ درجه خم. همان جا نگه دارید.', precaution: 'ایستادن کمتر از ۸ دقیقه' },
+                { id: 'p2_B_plank_knees', name: 'پلانک از زانو', sets: '۳ × ۲۰-۴۵ ثانیه', target: 'Core کامل', description: 'روی کف دست‌ها و زانوها. بدن از سر تا زانو مستقیم. شکم سفت. نگاه به پایین. نفس بکشید. با ۲۰ ثانیه شروع کنید و هر هفته ۵ ثانیه اضافه کنید.', precaution: 'کمر نه قوس نه فرو بیفتد' },
+                { id: 'p2_B_side_plank_knees', name: 'پلانک جانبی از زانو', sets: '۳ × ۲۰ ثانیه (هر طرف)', target: 'عضله پهلو (Obliques)', description: 'به پهلو. وزن روی یک آرنج و کنار یک زانو. باسن از زمین بلند. بدن مستقیم. بین دو طرف جابجا شوید.', precaution: 'لگن نیفتد' },
+                { id: 'p2_B_pushup_knees', name: 'شنا از زانو', sets: '۳×۱۰-۱۵', target: 'سینه + پشت بازو + Core', description: 'روی زانوها و کف دست‌ها. دست‌ها هم‌عرض شانه. آهسته پایین ببرید تا سینه نزدیک زمین شود. بالا بیایید. بدن صاف.', precaution: '' },
+                { id: 'p2_B_reverse_crunch', name: 'کرانچ معکوس', sets: '۴×۱۵', target: 'راست شکمی (قسمت تحتانی)', description: 'دراز بکشید. زانوها ۹۰ درجه خم در هوا. باسن را از زمین بلند کنید (زانوها به سمت سینه بیایند). آهسته پایین. کمر صاف.', precaution: '' }
+            ],
+            C: [
+                { id: 'p2_C_resistance_row', name: 'کشش پشتی با کش (پیشرفته)', sets: '۴×۱۵', target: 'پشت + جلو بازو', description: 'کش را به پایه ثابت وصل کنید. نشسته، دو سر کش را بگیرید. آرنج‌ها را به سمت عقب بکشید تا تیغه‌های کتف به هم نزدیک شوند. آهسته برگردید.', precaution: '' },
+                { id: 'p2_C_overhead_press', name: 'پرس بالای سر با کش (پیشرفته)', sets: '۴×۱۵', target: 'سرشانه + پشت بازو', description: 'نشسته، کش را در ارتفاع شانه نگه دارید. دست‌ها را مستقیم به بالا فشار دهید. آهسته پایین بیاورید.', precaution: 'کمر صاف بماند' },
+                { id: 'p2_C_bicep_curl', name: 'جلو بازو با کش (پیشرفته)', sets: '۴×۱۵', target: 'جلو بازو (Biceps)', description: 'نشسته، انتهای کش زیر صندلی. دست را از حالت صاف به سمت شانه خم کنید. آرنج به بدن بچسبد.', precaution: '' }
+            ]
+        },
+        3: {
+            A: [
+                { id: 'p3_A_advanced_shadow', name: 'بوکس سایه پیشرفته', sets: '۵ × ۳ دقیقه', target: 'کل اندام فوقانی + Core + متابولیسم', description: 'با دستبند وزنه ۱ کیلو. ترکیب‌های ۴-۶ ضربه‌ای. شانه و تنه پرانرژی بچرخند. نبض هدف: ۷۰-۷۵٪ حداکثر.', precaution: '' },
+                { id: 'p3_A_full_upper_circuit', name: 'مدار ۴ حرکتی پیوسته', sets: '۴ دور × ۴ حرکت', target: 'کل اندام فوقانی', description: 'Row + Press + Curl + Lateral Raise، بدون استراحت بین حرکات. مقاومت کش افزایش یافته.', precaution: '' },
+                { id: 'p3_A_leg_extension_heavy', name: 'کشش زانو با مقاومت بیشتر', sets: '۴×۲۵', target: 'کوادریسپس راست', description: 'با وزنه مچ ۱-۱.۵ کیلو. آهسته انجام دهید. ۵ ثانیه نگه دارید در بالا.', precaution: '' },
+                { id: 'p3_A_hip_flexion_resistance', name: 'خم کردن هیپ با مقاومت', sets: '۴×۲۰', target: 'ایلیوپسواس راست', description: 'کش از پایین بسته شده. نشسته، زانو را با مقاومت کش بالا ببرید.', precaution: '' }
+            ],
+            B: [
+                { id: 'p3_B_bridge_slow', name: 'پل باسن تک‌پا با نگه‌داشتن', sets: '۴×۱۵', target: 'گلوتئوس + همسترینگ (چپ)', description: 'همان Glute Bridge تک‌پا فاز اول. اما ۵ ثانیه در بالا نگه دارید.', precaution: '' },
+                { id: 'p3_B_hip_kickback_standing', name: 'لگد به عقب ایستاده', sets: '۳×۱۵', target: 'گلوتئوس ماکزیموس راست', description: 'به دیوار یا میز تکیه دهید. پای راست را از ناحیه هیپ به سمت عقب ببرید. باسن را سفت کنید. آهسته برگردید. حداکثر ۵ دقیقه ایستاده سپس بنشینید.', precaution: 'حداکثر ۵ دقیقه ایستادن' },
+                { id: 'p3_B_full_plank', name: 'پلانک کامل', sets: '۳ × ۶۰ ثانیه', target: 'Core کامل', description: 'روی کف دست‌ها (نه زانو). در صورت توانایی. آرنج صاف. بدن از سر تا پاشنه مستقیم.', precaution: 'از زانو شروع کنید اگر هنوز توانایی ندارید' },
+                { id: 'p3_B_reverse_crunch_slow', name: 'کرانچ معکوس پیشرفته', sets: '۴×۲۰', target: 'راست شکمی', description: 'با حرکت آهسته‌تر (۳ ثانیه پایین). کمر کاملاً به زمین بچسبد.', precaution: '' },
+                { id: 'p3_B_dead_bug_extended', name: 'سوسک مرده با بسط کامل', sets: '۳×۱۲ (هر طرف)', target: 'Core عمقی + هماهنگی عصبی', description: 'پاها کاملاً صاف شوند (نه فقط ۴۵ درجه). کمر همچنان به زمین بچسبد.', precaution: 'اگر کمر قوس گرفت → برگردید به نسخه خم' },
+                { id: 'p3_B_wall_squat_advanced', name: 'اسکوات دیواری تک‌پا نگه‌داشتنی', sets: '۳ × ۶۰ ثانیه', target: 'کوادریسپس + گلوتئوس چپ', description: 'همان Wall Squat تک‌پای فاز دوم. مدت را به ۶۰ ثانیه برسانید.', precaution: 'ایستادن کمتر از ۸ دقیقه کل' }
+            ],
+            C: [
+                { id: 'p3_C_resistance_row', name: 'کشش پشتی با کش (پیشرفته)', sets: '۴×۲۰', target: 'پشت + جلو بازو', description: 'کش را به پایه ثابت وصل کنید. نشسته، دو سر کش را بگیرید. آرنج‌ها را به سمت عقب بکشید تا تیغه‌های کتف به هم نزدیک شوند. آهسته برگردید.', precaution: '' },
+                { id: 'p3_C_overhead_press', name: 'پرس بالای سر با کش (پیشرفته)', sets: '۴×۲۰', target: 'سرشانه + پشت بازو', description: 'نشسته، کش را در ارتفاع شانه نگه دارید. دست‌ها را مستقیم به بالا فشار دهید. آهسته پایین بیاورید.', precaution: 'کمر صاف بماند' },
+                { id: 'p3_C_bicep_curl', name: 'جلو بازو با کش (پیشرفته)', sets: '۴×۲۰', target: 'جلو بازو (Biceps)', description: 'نشسته، انتهای کش زیر صندلی. دست را از حالت صاف به سمت شانه خم کنید. آرنج به بدن بچسبد.', precaution: '' }
+            ]
+        }
+    };
+
+    // GLOSSARY, SAFETY, GOALS, NUTRITION, EXTRA (همان داده‌های قبلی)
+    const GLOSSARY = [
+        { term: 'Seated Leg Extension', persian: 'کشش زانو نشسته', description: 'روی صندلی با کمر صاف بنشینید. ساق پا را از حالت خم (۹۰ درجه) تا حالت کاملاً صاف (۱۸۰ درجه) بالا ببرید. ۳-۵ ثانیه در بالا نگه دارید. آهسته پایین بیاورید.', muscle: 'کوادریسپس (چهار سر ران)' },
+        { term: 'Hip Flexion', persian: 'خم شدن از ناحیه ران', description: 'نشسته یا ایستاده، زانوی خود را به سمت بالا و به سمت سینه بکشید. حرکت از مفصل هیپ (لگن-ران) انجام می‌شود نه کمر.', muscle: 'ایلیوپسواس (فلکسور هیپ)' },
+        { term: 'Hip Abduction', persian: 'باز کردن ران به طرفین', description: 'پا را از بدن به سمت بیرون (افقی) ببرید. انگار می‌خواهید پاها را از هم باز کنید. این حرکت در حالت نشسته، خوابیده به پهلو یا ایستاده انجام می‌شود.', muscle: 'گلوتئوس مدیوس / مینیموس' },
+        { term: 'Hip Extension', persian: 'باز کردن ران به عقب', description: 'در حالت ایستاده یا دمر خوابیده، پا را از ناحیه هیپ (نه کمر) به سمت عقب ببرید. باسن را در نقطه انتهایی سفت کنید. کمر نباید قوس بردارد.', muscle: 'گلوتئوس ماکزیموس' },
+        { term: 'Straight Leg Raise', persian: 'بالا بردن پای صاف', description: 'دراز بکشید. زانوی پای هدف را کاملاً صاف نگه دارید. پا را تا ۴۵ درجه بالا ببرید. ۳ ثانیه نگه دارید. آهسته پایین بیاورید. زانوی پای دیگر می‌تواند خم باشد.', muscle: 'کوادریسپس + ایلیوپسواس' },
+        { term: 'Glute Bridge', persian: 'پل باسن', description: 'دراز بکشید. هر دو زانو خم و کف پا روی زمین. باسن را از زمین بلند کنید تا بدن از شانه تا زانو یک خط مستقیم بسازد. ۳ ثانیه نگه دارید. آهسته پایین بیاورید.', muscle: 'گلوتئوس ماکزیموس + همسترینگ (پای چپ)' },
+        { term: 'Dead Bug', persian: 'سوسک مرده', description: 'دراز بکشید. بازوها عمود (رو به بالا). پاها در هوا، زانوها ۹۰ درجه خم. همزمان: بازوی راست را پایین ببرید + پای چپ را صاف کنید. برگردید و طرف دیگر. کمر در تمام مدت به زمین چسبیده باشد.', muscle: 'عضلات عمقی شکم (Core)' },
+        { term: 'Abdominal Crunch', persian: 'کرانچ شکمی', description: 'دراز بکشید. زانوها خم. دست‌ها پشت سر یا روی سینه. فقط شانه‌ها را از زمین بلند کنید (نه کمر). به نقطه‌ای روبرو نگاه کنید. پشت کمر روی زمین بماند.', muscle: 'عضله راست شکمی (Rectus Abdominis)' },
+        { term: 'Reverse Crunch', persian: 'کرانچ معکوس', description: 'دراز بکشید. زانوها ۹۰ درجه خم و در هوا. باسن را از زمین بلند کنید (زانوها به سمت سینه حرکت کنند). این حرکت برعکس کرانچ معمولی است --- پاها حرکت می‌کنند نه شانه.', muscle: 'عضله راست شکمی (قسمت تحتانی)' },
+        { term: 'Core Draw-in', persian: 'کشش عمقی شکم', description: 'نشسته یا دراز، ناف را به سمت ستون فقرات بکشید (انگار می‌خواهید شکم را مکش کنید). ۱۰ ثانیه نگه دارید. تنفس باید ادامه داشته باشد. این حرکت ساده‌ترین و مهم‌ترین تمرین Core است.', muscle: 'ترانسورس ابدومینیس (عضله عمقی شکم)' },
+        { term: 'Plank (from Knees)', persian: 'پلانک از زانو', description: 'روی کف دست‌ها و زانوها بایستید. بدن از سر تا زانو باید یک خط مستقیم باشد (کمر نه قوس بردارد نه فرو بیفتد). شکم را سفت کنید. نگاه به پایین. نفس بکشید.', muscle: 'Core (عضلات کامل مرکزی)' },
+        { term: 'Side Plank (from Knees)', persian: 'پلانک جانبی از زانو', description: 'به پهلو بخوابید. وزن را روی یک آرنج و کنار یک زانو بگذارید. باسن را از زمین بلند کنید. بدن از سر تا زانو در یک خط صاف باشد. شکم و باسن سفت.', muscle: 'عضله پهلویی (Obliques)' },
+        { term: 'Push-up from Knees', persian: 'شنا از زانو', description: 'روی زانوها و کف دست‌ها بایستید. دست‌ها هم‌عرض شانه. بدن را پایین ببرید تا سینه نزدیک زمین شود. بالا بیایید. در تمام مدت بدن مستقیم باشد.', muscle: 'سینه (Pectoralis) + پشت بازو (Triceps)' },
+        { term: 'Clamshell', persian: 'صدف', description: 'به پهلو دراز بکشید. زانوها ۹۰ درجه خم. دو پا روی هم. زانوی بالایی را به سمت بالا باز کنید (مثل دهان صدف). لگن نچرخد. به حالت اول برگردید.', muscle: 'گلوتئوس مدیوس (کنار باسن)' },
+        { term: 'Wall Squat (Single Leg)', persian: 'اسکوات دیواری تک‌پا', description: 'پشت به دیوار بایستید. پاها جلوتر از بدن. آهسته به حالت نیم‌نشسته بروید (۴۵ تا ۶۰ درجه خم). فقط با پای چپ. پای راست در هوا آزاد (بدون فشار). همان جا نگه دارید.', muscle: 'کوادریسپس چپ + گلوتئوس چپ' },
+        { term: 'Hip Kickback', persian: 'لگد به عقب از ناحیه هیپ', description: 'بایستید و به تکیه‌گاه (دیوار یا میز) چنگ بزنید. پا را از ناحیه هیپ (نه کمر!) به سمت عقب ببرید و باسن را سفت کنید. آهسته برگردید. کمر صاف بماند.', muscle: 'گلوتئوس ماکزیموس' },
+        { term: 'Shadow Boxing Seated', persian: 'بوکس سایه نشسته', description: 'نشسته، ضربات بوکس را در هوا بزنید: جب (ضربه مستقیم با دست جلو)، کراس (ضربه با دست عقب)، هوک (قوسی از کنار)، آپرکات (رو به بالا). شانه و تنه می‌چرخند.', muscle: 'شانه + سینه + پشت بازو + Core' },
+        { term: 'Resistance Band Row', persian: 'کشش پشتی با کش', description: 'کش را به جایی ثابت (پایه میز، در) وصل کنید. نشسته دو سر کش را بگیرید. آرنج‌ها را به سمت عقب بکشید تا تیغه‌های کتف به هم نزدیک شوند. آهسته برگردید.', muscle: 'پشت (Latissimus Dorsi) + بازو' },
+        { term: 'Overhead Press', persian: 'پرس بالای سر', description: 'نشسته، کش یا دمبل را در ارتفاع شانه نگه دارید. دست‌ها را مستقیماً به سمت بالا فشار دهید. آرنج‌ها در انتها نزدیک به صاف (نه قفل). آهسته پایین بیاورید.', muscle: 'دلتوئید (سرشانه) + پشت بازو' },
+        { term: 'Bicep Curl', persian: 'جلو بازو', description: 'نشسته، دست‌ها صاف و کش در دست. آرنج را خم کنید و دست را به سمت شانه بیاورید. آرنج به بدن چسبیده بماند. آهسته پایین بیاورید.', muscle: 'عضله جلو بازو (Biceps Brachii)' },
+        { term: 'Lateral Raise', persian: 'بالا بردن بازو از کنار', description: 'نشسته، بازوها در کنار بدن. آن‌ها را به صورت مستقیم تا ارتفاع شانه بالا ببرید (مثل بال باز کردن). آهسته پایین بیاورید. کمر صاف.', muscle: 'دلتوئید میانی' },
+        { term: 'Passive Ankle Mobilization', persian: 'تحرک‌سازی غیرفعال مچ', description: 'نشسته. با دست، زیر مچ پای راست را بگیرید. مچ را به آرامی بالا (دورسی‌فلکشن)، پایین (پلانتارفلکشن)، چرخش به داخل و خارج ببرید. هیچ تلاش عضلانی از مچ نمی‌شود --- فقط دست حرکت می‌دهد.', muscle: 'هدف: حفظ دامنه مفصلی --- پیشگیری از کانتراکچر' },
+        { term: 'AFO (Ankle-Foot Orthosis)', persian: 'ارتز مچ-پا', description: 'وسیله حمایتی پلاستیکی یا کربنی که پشت ساق و زیر پا قرار می‌گیرد. از افتادگی مچ در هنگام راه رفتن جلوگیری می‌کند. در تمام فعالیت‌های ایستاده الزامی است.', muscle: 'حمایت مکانیکی (نه تمرین)' },
+        { term: 'DOMS', persian: 'درد تأخیری عضلانی', description: 'Delayed Onset Muscle Soreness: درد طبیعی که ۲۴-۴۸ ساعت پس از تمرین در عضلات تازه‌کار ایجاد می‌شود. نشانه سازگاری و رشد عضله است. با درد تیز مفصلی اشتباه نشود.', muscle: 'پدیده فیزیولوژیک طبیعی' },
+        { term: 'Core', persian: 'عضلات مرکزی بدن', description: 'مجموعه عضلات اطراف شکم، کمر، لگن و پهلو که ستون فقرات را تثبیت می‌کنند. شامل: ترانسورس ابدومینیس (عمقی)، ارکتور اسپاین (کمر)، عضله مایل داخلی و خارجی (پهلو).', muscle: 'ثبات‌دهنده کل بدن' },
+        { term: 'ROM (Range of Motion)', persian: 'دامنه حرکتی مفصل', description: 'میزانی که یک مفصل می‌تواند در تمام جهات حرکت کند. برای مچ پای راست، حفظ ROM با تمرینات غیرفعال حیاتی است تا از انقباض دائمی (کانتراکچر) جلوگیری شود.', muscle: 'شاخص سلامت مفصل' }
+    ];
+
+    const SAFETY_PRINCIPLES = [
+        { title: '۱. فشار محوری صفر بر مچ راست', desc: 'مفصل مچ بدون حمایت عضلانی، زیر وزن بدن، غضروف را مستقیماً تخریب می‌کند. هیچ تمرینی نباید وزن محوری بر مچ راست وارد کند.' },
+        { title: '۲. حداکثر ایستادن: ۸ دقیقه', desc: 'با رعایت حاشیه امنیت ۲ دقیقه (از ۱۰ دقیقه گفته‌شده). در طول ایستادن حتماً AFO (ارتز مچ-پا) پوشیده شود.' },
+        { title: '۳. ممنوعیت اسکوات کامل پای راست', desc: 'فقدان همسترینگ باعث بی‌ثباتی زانو در فلکشن عمیق می‌شود. زاویه خم زانوی راست در ایستادن نباید از ۳۰ درجه بیشتر شود.' },
+        { title: '۴. توقف فوری در صورت درد', desc: 'هر درد ناگهانی در مچ، زانو، هیپ یا کمر نشانه آسیب احتمالی است. فوراً متوقف شوید. درد تأخیری ۲۴-۴۸ ساعته (DOMS) طبیعی است.' },
+        { title: '۵. قانون پیشروی تدریجی', desc: 'هر فاز حداقل ۴ هفته اجرا شود. ارتقاء به فاز بعدی فقط در صورت عدم درد، توانایی کامل اجرا، و رضایت جسمی.' },
+        { title: '۶. تنفس مداوم در تمام تمرینات', desc: 'نگه داشتن نفس (والسالوا) فشار خون را ناگهانی بالا می‌برد. در مرحله تلاش بازدم کنید، در مرحله بازگشت دم.' }
+    ];
+
+    const GOALS = [
+        { title: 'کاهش چاقی شکمی', indicator: 'کاهش ۱۲-۱۵ کیلوگرم از وزن بدن', horizon: '۶ ماه' },
+        { title: 'تقویت کوادریسپس راست', indicator: 'Leg Extension نشسته با ۱.۵ کیلو مقاومت، ۳۰ تکرار', horizon: '۳ ماه' },
+        { title: 'استقامت قلبی-عروقی', indicator: 'کاردیو نشسته پیوسته ۳۰ دقیقه', horizon: '۳ ماه' },
+        { title: 'تقویت Core و شکم', indicator: 'Plank از زانو ۶۰ ثانیه', horizon: '۲ ماه' },
+        { title: 'تقویت اندام فوقانی', indicator: 'Shadow Boxing ۳ × ۵ دقیقه با دستبند ۱ کیلو', horizon: '۴ ماه' },
+        { title: 'حفظ دامنه حرکتی مچ راست', indicator: 'دورسی‌فلکشن/پلانتارفلکشن ۳۰ درجه --- بدون درد', horizon: 'مستمر' },
+        { title: 'تقویت پای چپ', indicator: 'Wall Squat تک‌پا ۶۰ ثانیه', horizon: '۳ ماه' }
+    ];
+
+    const NUTRITION_TIPS = [
+        { title: 'کسری کالری روزانه', desc: 'هدف: ۵۰۰ تا ۷۰۰ کیلوکالری کمتر از نیاز روزانه. با این سرعت، کاهش ۰.۵ تا ۱ کیلو در هفته --- پایدار و بدون افت عضله.' },
+        { title: 'پروتئین کافی', desc: 'حداقل ۱.۲ تا ۱.۵ گرم پروتئین به ازای هر کیلو وزن بدن. برای حفظ و ترمیم عضله در دوره تمرین. منابع: مرغ، تخم‌مرغ، ماهی، پنیر کم‌چرب، حبوبات.' },
+        { title: 'حذف کامل شکر ساده', desc: 'قند، نوشابه، شیرینی، نان سفید، برنج سفید زیاد. این مواد مستقیماً چربی احشایی شکم را تغذیه می‌کنند.' },
+        { title: 'کربوهیدرات پیچیده', desc: 'جو دوسر، برنج قهوه‌ای، سیب‌زمینی پخته، حبوبات. هضم آهسته، احساس سیری بیشتر، نوسان کمتر قند خون.' },
+        { title: 'وعده‌های منظم', desc: '۳ وعده اصلی + ۱-۲ میان‌وعده. از حذف وعده اجتناب شود --- فرد را به پرخوری بعدی وادار می‌کند.' },
+        { title: 'آب کافی', desc: 'حداقل ۲ تا ۲.۵ لیتر آب در روز. کم‌آبی سرعت متابولیسم را کاهش می‌دهد و احساس گرسنگی کاذب ایجاد می‌کند.' },
+        { title: 'چربی سالم (با تعادل)', desc: 'روغن زیتون، آووکادو، مغزها (گردو، بادام). اما در مقدار کنترل‌شده --- یک مشت مغز = ۱۵۰-۲۰۰ کیلوکالری.' }
+    ];
+
+    const EXTRA_TIPS = [
+        { title: 'آب‌درمانی (Aquatic Therapy)', desc: 'اگر دسترسی به استخر وجود دارد، این بهترین گزینه است. آب ۸۰٪ وزن بدن را خنثی می‌کند. امکان راه رفتن، تمرین مفصلی و کاردیو با ریسک صفر برای مچ. حرکت در آب از شانه تا زانو برای هر دو پا ممکن است.' },
+        { title: 'AFO (ارتز مچ-پا)', desc: 'در تمام لحظات ایستادن و راه رفتن الزامی است. نه‌تنها از فوت‌دراپ جلوگیری می‌کند، بلکه از دفورمیتی تدریجی مفصل در بلندمدت پیشگیری می‌کند. در فعالیت‌های نشسته ضرورتی ندارد.' },
+        { title: 'EMS / TENS', desc: 'تحریک الکتریکی عضلانی (EMS) یا عصبی (TENS) برای ساق و پای راست. حتی اگر قدرت حرکتی برنگردد، این روش از تکمیل شدن آتروفی جلوگیری می‌کند و گردش خون موضعی را بهبود می‌دهد.' },
+        { title: 'ویتامین D + کلسیم', desc: 'پای راست به دلیل عدم وزن‌دهی ۱۰ ساله در معرض پوکی استخوان موضعی (Disuse Osteoporosis) است. مکمل ویتامین D3 (۱۰۰۰-۲۰۰۰ واحد) و کلسیم (۵۰۰-۱۰۰۰ میلی‌گرم) پس از مشورت پزشک توصیه می‌شود.' },
+        { title: 'کفش مناسب پای چپ', desc: 'پای چپ در این برنامه تمام بار وزن بدن را تحمل می‌کند. کفش با پشتیبانی مناسب قوس پا، ضربه‌گیر خوب، و عرض کافی ضروری است. از کفش‌های فرسوده استفاده نشود.' },
+        { title: 'خواب کافی', desc: '۷-۸ ساعت خواب شبانه. ۸۰٪ ترشح هورمون رشد (عامل ترمیم و ساخت عضله) در خواب عمیق رخ می‌دهد. کم‌خوابی به طور مستقیم پیشرفت را کند می‌کند.' }
+    ];
+
+    // ============================================================
+    // STATE & HELPERS
+    // ============================================================
+    const STORAGE_KEY = 'workout_log_sciatic';
+    let currentPhase = 1;
+    let currentGroup = 'all';
+    let currentDate = getTodayStr();
+    let currentView = 'log';
+    let currentDetailDate = null;
+    let currentDetailPhase = null;
+    let deferredPrompt = null;
+
+    function getTodayStr() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+
+    function formatDate(str) {
+        const parts = str.split('-');
+        const months = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+        return `${parseInt(parts[2])} ${months[parseInt(parts[1])-1]} ${parts[0]}`;
+    }
+
+    const DAY_NAMES = ['شنبه', 'یک‌شنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+    function getDayName(index) { return DAY_NAMES[index % 7]; }
+
+    function getPersianDayIndex(dateStr) {
+        const d = new Date(dateStr);
+        return (d.getDay() + 6) % 7;
+    }
+
+    function getLog() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+    }
+
+    function saveLog(log) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(log));
+    }
+
+    function getDayPhaseData(dateStr, phase) {
+        const log = getLog();
+        const key = dateStr + '_phase' + phase;
+        return log[key] || {};
+    }
+
+    function setDayPhaseData(dateStr, phase, data, dayIndex) {
+        const log = getLog();
+        const key = dateStr + '_phase' + phase;
+        log[key] = { ...data, dayIndex: dayIndex };
+        saveLog(log);
+    }
+
+    function deleteDayPhaseData(dateStr, phase) {
+        const log = getLog();
+        const key = dateStr + '_phase' + phase;
+        delete log[key];
+        saveLog(log);
+    }
+
+    function getAllExercisesForPhase(phase) {
+        const groups = EXERCISES_DATA[phase];
+        if (!groups) return [];
+        let all = [];
+        for (let g in groups) {
+            all = all.concat(groups[g]);
+        }
+        return all;
+    }
+
+    function getDefaultDayData(phase) {
+        const all = getAllExercisesForPhase(phase);
+        const obj = {};
+        all.forEach(ex => { obj[ex.id] = false; });
+        return obj;
+    }
+
+    function getMergedDayData(dateStr, phase) {
+        const saved = getDayPhaseData(dateStr, phase);
+        const defaultData = getDefaultDayData(phase);
+        const merged = { ...defaultData };
+        for (let id in saved) {
+            if (merged.hasOwnProperty(id)) {
+                merged[id] = saved[id] === true;
+            }
+        }
+        return merged;
+    }
+
+    function countDone(data) {
+        let done = 0;
+        for (let key in data) {
+            if (data[key]) done++;
+        }
+        return done;
+    }
+
+    function getProgress(data) {
+        const total = Object.keys(data).length;
+        const done = countDone(data);
+        return { done, total, percent: total > 0 ? Math.round((done / total) * 100) : 0 };
+    }
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+    function renderExercises(container, phase, group, data, editable = true) {
+        let groups = ['A','B','C'];
+        if (group !== 'all') groups = [group];
+        let html = '';
+        const phaseData = EXERCISES_DATA[phase];
+        if (!phaseData) { container.innerHTML = '<p>داده‌ای برای این فاز وجود ندارد.</p>'; return; }
+
+        groups.forEach(g => {
+            const items = phaseData[g];
+            if (!items || items.length === 0) return;
+            const groupName = g === 'A' ? 'گروه الف (نشسته)' : g === 'B' ? 'گروه ب (خوابیده)' : 'گروه ج (اندام فوقانی)';
+            html += `<div class="section-title">${groupName} <span class="badge">${items.length}</span></div>`;
+            html += `<div class="exercise-list">`;
+            items.forEach(ex => {
+                const checked = data[ex.id] ? 'checked' : '';
+                const disabled = !editable ? 'style="pointer-events:none; opacity:0.7;"' : '';
+                const precautionHtml = ex.precaution ? `<div class="precaution">⚠️ ${ex.precaution}</div>` : '';
+                const targetHtml = ex.target ? `<span class="target-muscle">🎯 ${ex.target}</span>` : '';
+                html += `
+                    <div class="exercise-item" data-id="${ex.id}" ${disabled}>
+                        <div class="checkbox ${checked}" data-id="${ex.id}"></div>
+                        <div class="info">
+                            <div class="name">${ex.name}</div>
+                            <div class="meta"><span>${ex.sets}</span> ${targetHtml}</div>
+                            <div class="description">${ex.description}</div>
+                            ${precautionHtml}
+                        </div>
+                        <div class="group-tag">${g}</div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+
+        if (editable) {
+            container.querySelectorAll('.exercise-item .checkbox').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const id = this.dataset.id;
+                    const isChecked = this.classList.contains('checked');
+                    if (isChecked) {
+                        this.classList.remove('checked');
+                        data[id] = false;
+                    } else {
+                        this.classList.add('checked');
+                        data[id] = true;
+                    }
+                    updateDateDisplay();
+                });
+            });
+            container.querySelectorAll('.exercise-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const checkbox = this.querySelector('.checkbox');
+                    if (checkbox) checkbox.click();
+                });
+            });
+        }
+    }
+
+    function updateDateDisplay() {
+        const el = document.getElementById('dateDisplay');
+        if (!el) return;
+        const data = getMergedDayData(currentDate, currentPhase);
+        const prog = getProgress(data);
+        const dayIndex = getPersianDayIndex(currentDate);
+        const dayName = getDayName(dayIndex);
+        const phaseNames = {1:'پایه',2:'تقویت',3:'استقامت'};
+        el.textContent = `${dayName} ${formatDate(currentDate)} — فاز ${currentPhase} (${phaseNames[currentPhase]}) — ${prog.done}/${prog.total} (${prog.percent}%)`;
+    }
+
+    function renderLogView() {
+        const container = document.getElementById('exerciseContainer');
+        const data = getMergedDayData(currentDate, currentPhase);
+        renderExercises(container, currentPhase, currentGroup, data, true);
+        updateDateDisplay();
+        window._currentData = data;
+        window._currentPhase = currentPhase;
+        window._currentDate = currentDate;
+        document.getElementById('workoutDate').value = currentDate;
+        document.getElementById('workoutDay').value = getPersianDayIndex(currentDate);
+        document.querySelectorAll('#phaseTabs button').forEach(b => {
+            b.classList.toggle('active', parseInt(b.dataset.phase) === currentPhase);
+        });
+        document.querySelectorAll('#groupTabs button').forEach(b => {
+            b.classList.toggle('active', b.dataset.group === currentGroup);
+        });
+    }
+
+    function renderHistoryView() {
+        const container = document.getElementById('historyContainer');
+        const log = getLog();
+        const keys = Object.keys(log).filter(k => k.includes('_phase')).sort().reverse();
+        if (keys.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="icon">📭</div>
+                    <p>هیچ سابقه‌ای ثبت نشده است.</p>
+                    <p style="font-size:13px; margin-top:4px;">تمرین امروز را ثبت کنید!</p>
+                </div>
+            `;
+            return;
+        }
+        let html = `<div class="history-grid">`;
+        keys.forEach(key => {
+            const parts = key.split('_phase');
+            const dateStr = parts[0];
+            const phase = parseInt(parts[1]);
+            const data = log[key];
+            const defaultData = getDefaultDayData(phase);
+            let done = 0, total = Object.keys(defaultData).length;
+            for (let id in defaultData) {
+                if (data[id] === true) done++;
+            }
+            const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+            const dayIndex = data.dayIndex !== undefined ? data.dayIndex : getPersianDayIndex(dateStr);
+            const dayName = getDayName(dayIndex);
+            const phaseNames = {1:'پایه',2:'تقویت',3:'استقامت'};
+            const radius = 24;
+            const circumference = 2 * Math.PI * radius;
+            const strokeDashoffset = circumference - (percent / 100) * circumference;
+            html += `
+                <div class="history-card" data-date="${dateStr}" data-phase="${phase}">
+                    <div class="date">${formatDate(dateStr)}</div>
+                    <div class="day-phase">${dayName} • فاز ${phase} (${phaseNames[phase]})</div>
+                    <div class="progress-ring">
+                        <svg width="56" height="56" viewBox="0 0 56 56">
+                            <circle class="bg" cx="28" cy="28" r="${radius}"/>
+                            <circle class="fg" cx="28" cy="28" r="${radius}" 
+                                    stroke-dasharray="${circumference}" 
+                                    stroke-dashoffset="${strokeDashoffset}"/>
+                        </svg>
+                        <div class="progress-text">${percent}%</div>
+                    </div>
+                    <div class="sub">${done} از ${total}</div>
+                    <button class="delete-btn" data-date="${dateStr}" data-phase="${phase}" title="حذف">✕</button>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+
+        container.querySelectorAll('.history-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (e.target.classList.contains('delete-btn')) return;
+                const date = this.dataset.date;
+                const phase = parseInt(this.dataset.phase);
+                openDetailView(date, phase);
+            });
+        });
+
+        container.querySelectorAll('.history-card .delete-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const date = this.dataset.date;
+                const phase = parseInt(this.dataset.phase);
+                if (confirm(`آیا از حذف سابقه روز ${formatDate(date)} فاز ${phase} مطمئن هستید؟`)) {
+                    deleteDayPhaseData(date, phase);
+                    showToast('سابقه حذف شد');
+                    renderHistoryView();
+                }
+            });
+        });
+    }
+
+    function openDetailView(dateStr, phase) {
+        currentDetailDate = dateStr;
+        currentDetailPhase = phase;
+        document.getElementById('logView').classList.add('hidden');
+        document.getElementById('historyView').classList.add('hidden');
+        document.getElementById('infoView').classList.add('hidden');
+        document.getElementById('detailView').classList.remove('hidden');
+
+        const dayIndex = getPersianDayIndex(dateStr);
+        const phaseNames = {1:'پایه',2:'تقویت',3:'استقامت'};
+        document.getElementById('detailDateTitle').textContent = `${getDayName(dayIndex)} ${formatDate(dateStr)} — فاز ${phase} (${phaseNames[phase]})`;
+
+        const container = document.getElementById('detailExerciseContainer');
+        const data = getMergedDayData(dateStr, phase);
+        const oldGroup = currentGroup;
+        const oldPhase = currentPhase;
+        currentGroup = 'all';
+        renderExercises(container, phase, 'all', data, true);
+        currentGroup = oldGroup;
+        currentPhase = oldPhase;
+        window._detailData = data;
+        window._detailDate = dateStr;
+        window._detailPhase = phase;
+    }
+
+    function closeDetailView() {
+        document.getElementById('detailView').classList.add('hidden');
+        document.getElementById('logView').classList.remove('hidden');
+        currentDetailDate = null;
+        currentDetailPhase = null;
+        renderLogView();
+    }
+
+    // ============================================================
+    // INFO VIEW
+    // ============================================================
+    function renderInfoView(section = 'safety') {
+        const container = document.getElementById('infoContent');
+        let html = '';
+        if (section === 'safety') {
+            html = `<div class="info-section"><h3>⚠️ اصول ایمنی (غیرقابل مذاکره)</h3>`;
+            SAFETY_PRINCIPLES.forEach(item => {
+                html += `<div class="info-item"><div class="title">${item.title}</div><div class="desc">${item.desc}</div></div>`;
+            });
+            html += `</div>`;
+        } else if (section === 'goals') {
+            html = `<div class="info-section"><h3>🎯 اهداف کمّی برنامه</h3>`;
+            GOALS.forEach(item => {
+                html += `<div class="info-item"><div class="title">${item.title}</div><div class="desc"><strong>شاخص:</strong> ${item.indicator}<br><strong>افق زمانی:</strong> ${item.horizon}</div></div>`;
+            });
+            html += `</div>`;
+        } else if (section === 'glossary') {
+            html = `<div class="info-section"><h3>📖 واژه‌نامه تخصصی</h3>
+                    <input class="search-box" id="glossarySearch" placeholder="جستجوی اصطلاح..." />
+                    <div id="glossaryList">`;
+            GLOSSARY.forEach(item => {
+                html += `<div class="glossary-item" data-term="${item.term}" data-persian="${item.persian}">
+                            <div><span class="term">${item.term}</span> <span class="persian">${item.persian}</span></div>
+                            <div class="desc">${item.description}</div>
+                            <span class="muscle">🎯 ${item.muscle}</span>
+                        </div>`;
+            });
+            html += `</div></div>`;
+        } else if (section === 'nutrition') {
+            html = `<div class="info-section"><h3>🥗 توصیه‌های تغذیه‌ای</h3>`;
+            NUTRITION_TIPS.forEach(item => {
+                html += `<div class="info-item"><div class="title">${item.title}</div><div class="desc">${item.desc}</div></div>`;
+            });
+            html += `</div>`;
+        } else if (section === 'extra') {
+            html = `<div class="info-section"><h3>🧩 توصیه‌های تکمیلی تخصصی</h3>`;
+            EXTRA_TIPS.forEach(item => {
+                html += `<div class="info-item"><div class="title">${item.title}</div><div class="desc">${item.desc}</div></div>`;
+            });
+            html += `</div>`;
+        }
+        container.innerHTML = html;
+
+        if (section === 'glossary') {
+            const search = document.getElementById('glossarySearch');
+            if (search) {
+                search.addEventListener('input', function() {
+                    const val = this.value.trim().toLowerCase();
+                    document.querySelectorAll('#glossaryList .glossary-item').forEach(el => {
+                        const term = el.dataset.term.toLowerCase();
+                        const persian = el.dataset.persian.toLowerCase();
+                        el.style.display = (term.includes(val) || persian.includes(val)) ? 'block' : 'none';
+                    });
+                });
+            }
+        }
+    }
+
+    // ============================================================
+    // TOAST
+    // ============================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => { el.classList.remove('show'); }, 2500);
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    function switchView(view) {
+        currentView = view;
+        document.getElementById('logView').classList.toggle('hidden', view !== 'log');
+        document.getElementById('historyView').classList.toggle('hidden', view !== 'history');
+        document.getElementById('infoView').classList.toggle('hidden', view !== 'info');
+        document.getElementById('detailView').classList.add('hidden');
+
+        document.querySelectorAll('.header-actions button').forEach(b => b.classList.remove('active'));
+        if (view === 'log') document.getElementById('todayBtn').classList.add('active');
+        else if (view === 'history') document.getElementById('historyBtn').classList.add('active');
+        else if (view === 'info') document.getElementById('infoBtn').classList.add('active');
+
+        if (view === 'log') renderLogView();
+        else if (view === 'history') renderHistoryView();
+        else if (view === 'info') {
+            const activeInfo = document.querySelector('#infoTabs .active');
+            const section = activeInfo ? activeInfo.dataset.info : 'safety';
+            renderInfoView(section);
+        }
+    }
+
+    // ============================================================
+    // PWA INSTALL
+    // ============================================================
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('installBanner').classList.remove('hidden');
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const result = await deferredPrompt.userChoice;
+            if (result.outcome === 'accepted') showToast('✅ اپلیکیشن نصب شد!');
+            else showToast('نصب لغو شد');
+            deferredPrompt = null;
+            document.getElementById('installBanner').classList.add('hidden');
+        }
+    });
+
+    // Service Worker registration (now with sw.js)
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    // ============================================================
+    // EVENT LISTENERS
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('todayBtn').addEventListener('click', function() {
+            currentDate = getTodayStr();
+            document.getElementById('workoutDate').value = currentDate;
+            document.getElementById('workoutDay').value = getPersianDayIndex(currentDate);
+            switchView('log');
+        });
+        document.getElementById('historyBtn').addEventListener('click', function() { switchView('history'); });
+        document.getElementById('infoBtn').addEventListener('click', function() { switchView('info'); });
+
+        document.querySelectorAll('#phaseTabs button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentPhase = parseInt(this.dataset.phase);
+                renderLogView();
+            });
+        });
+
+        document.querySelectorAll('#groupTabs button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentGroup = this.dataset.group;
+                renderLogView();
+            });
+        });
+
+        document.getElementById('workoutDate').addEventListener('change', function() {
+            const newDate = this.value;
+            if (newDate) {
+                currentDate = newDate;
+                document.getElementById('workoutDay').value = getPersianDayIndex(newDate);
+                renderLogView();
+            }
+        });
+        document.getElementById('workoutDay').addEventListener('change', function() {
+            updateDateDisplay();
+        });
+
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const date = document.getElementById('workoutDate').value;
+            const dayIndex = parseInt(document.getElementById('workoutDay').value);
+            const data = window._currentData || getMergedDayData(date, currentPhase);
+            const defaultData = getDefaultDayData(currentPhase);
+            const complete = { ...defaultData };
+            for (let id in defaultData) {
+                complete[id] = data[id] === true;
+            }
+            setDayPhaseData(date, currentPhase, complete, dayIndex);
+            showToast('✅ جلسه ذخیره شد!');
+            renderLogView();
+        });
+
+        document.getElementById('detailSaveBtn').addEventListener('click', function() {
+            if (!window._detailDate || !window._detailPhase) return;
+            const date = window._detailDate;
+            const phase = window._detailPhase;
+            const dayIndex = getPersianDayIndex(date);
+            const data = window._detailData || getMergedDayData(date, phase);
+            const defaultData = getDefaultDayData(phase);
+            const complete = { ...defaultData };
+            for (let id in defaultData) {
+                complete[id] = data[id] === true;
+            }
+            setDayPhaseData(date, phase, complete, dayIndex);
+            showToast('✅ تغییرات ذخیره شد!');
+            closeDetailView();
+            if (currentView === 'history') renderHistoryView();
+        });
+
+        document.getElementById('detailBackBtn').addEventListener('click', closeDetailView);
+        document.getElementById('detailDeleteBtn').addEventListener('click', function() {
+            if (!window._detailDate || !window._detailPhase) return;
+            const date = window._detailDate;
+            const phase = window._detailPhase;
+            if (confirm(`آیا از حذف سابقه روز ${formatDate(date)} فاز ${phase} مطمئن هستید؟`)) {
+                deleteDayPhaseData(date, phase);
+                showToast('سابقه حذف شد');
+                closeDetailView();
+                if (currentView === 'history') renderHistoryView();
+            }
+        });
+
+        document.getElementById('clearHistoryBtn').addEventListener('click', function() {
+            if (confirm('آیا از حذف تمام سوابق تمرین مطمئن هستید؟')) {
+                saveLog({});
+                showToast('همه سوابق حذف شد');
+                renderHistoryView();
+            }
+        });
+
+        document.querySelectorAll('#infoTabs button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('#infoTabs button').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderInfoView(this.dataset.info);
+            });
+        });
+
+        // Initial render
+        currentDate = getTodayStr();
+        document.getElementById('workoutDate').value = currentDate;
+        document.getElementById('workoutDay').value = getPersianDayIndex(currentDate);
+        switchView('log');
+    });
+</script>
+</body>
+</html>
